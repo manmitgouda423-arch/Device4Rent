@@ -1,100 +1,117 @@
-<<<<<<< HEAD
-# Device4Rent
+# Device4Rent – Electronics Rental System
 
-**Device4Rent** is a web-based electronic device and gadget rental platform built with **PHP**, **MySQL**, and **Bootstrap 5**. It connects equipment vendors with customers looking to rent DSLR/mirrorless cameras, gaming consoles & VR headsets, laptops, studio speakers, and 4K projectors at daily rates.
+Device4Rent is a web-based electronics rental platform that allows users to explore electronic devices, check availability, and rent devices for a selected period. It also provides vendor functionality to manage device listings and rental operations.
 
----
+## 🚀 Key Features
 
-## Features
+- User registration and login
+- Browse and view available electronic devices
+- Device rental and booking management
+- Check device availability
+- User dashboard and profile management
+- Vendor portal for managing devices
+- Device return management
+- Feedback and contact functionality
+- Responsive user interface
 
-### Public & Discovery
-- **Interactive Homepage (`index.php`):** Mouse-parallax hero section with interactive category scenes (*Tech Workspace*, *Gaming Gadgets*, *Photography*, *Audio & Cinema*), category gallery, and featured gadgets.
-- **Device Catalog (`showDevices.php`):** Search by name/brand, sort by newest or price, and filter by category (`Photography`, `Music_Speaker`, `Projectors`, `PC_Systems`, `Gaming`, `Other`).
+## 🛠️ Technologies Used
 
-### Customer Portal
-- **Registration & Login (`register.php`, `user_login.php`):** Account creation with dynamic Indian state/city selection (`assets/js/locations.js`), password validation, and CSRF protection.
-- **Customer Dashboard (`userdashboard.php`):** Rental statistics, profile summary, recent bookings, and quick actions.
-- **Profile Management (`user_profile.php`):** View and update personal details, phone number, state/city, and delivery address.
-- **Book & Return Devices (`rentDevice.php`, `viewUserBooking.php`, `return_device.php`):** Rent devices by date and duration, track booking status, cancel pending bookings, or submit a **Return Device** request to the vendor.
-- **Feedback (`user_feedback_form.php`, `feedback_form.php`):** Submit platform feedback and ratings.
+**Frontend:**
+- HTML5
+- CSS3
+- Bootstrap 5
+- Bootstrap Icons
+- JavaScript
 
-### Vendor Portal
-- **Vendor Registration & Login (`vendor_register.php`, `vendor_login.php`):** Dedicated vendor onboarding and authentication.
-- **Vendor Dashboard (`vendor_dashboard.php`):** Overview of listed devices, total bookings, pending approvals, and recent activity.
-- **Inventory Management (`device.php`, `show_perticular_vdevice.php`, `vdevicedelete.php`):** Add new devices with category, daily rate, and product photo upload (`uploads/`), or remove listings.
-- **Order & Return Management (`showBooking.php`, `deleteBooking.php`):** Confirm customer bookings and click **Receive Device** on return requests to mark rentals as `Returned`.
+**Backend:**
+- PHP 8.x
+- MySQL / MariaDB
 
----
+**Tools:**
+- Visual Studio Code / Antigravity
+- XAMPP
+- phpMyAdmin
+- Git and GitHub
 
-## Tech Stack
-
-- **Backend:** PHP 8.x (`mysqli` prepared statements, session auth, CSRF tokens)
-- **Database:** MySQL / MariaDB
-- **Frontend:** HTML5, CSS3, Bootstrap 5, Bootstrap Icons, Vanilla JavaScript
-
----
-
-## Local Setup
-
-### 1. Clone the Repository
-```bash
-git clone https://github.com/<your-username>/<your-repo-name>.git
-cd device
-```
-
-### 2. Database Setup
-1. Start **MySQL** (e.g., via XAMPP Control Panel).
-2. Import `database_setup.sql` into MySQL:
-   ```bash
-   mysql -u root < database_setup.sql
-   ```
-   Or import `database_setup.sql` via **phpMyAdmin** (`http://localhost/phpmyadmin`).
-3. Verify database credentials in `connects.php` (defaults to `localhost`, user `root`, empty password, database `device`).
-
-### 3. Run the Application
-- **Using PHP built-in server:**
-  ```bash
-  php -S localhost:8000
-  ```
-  Then open http://localhost:8000/index.php in your browser.
-- **Or using XAMPP Apache:** Place the project folder in `htdocs/device` and open `http://localhost/device/index.php`.
-
-### Default Seeded Accounts (from `database_setup.sql`)
-- **Customer:** `user@example.com` / `Password@123`
-- **Vendor:** `vendor@example.com` / `Password@123`
-
----
-
-## Project Structure
+## 📁 Project Structure
 
 ```text
-device/
+Device4Rent/
+│
 ├── assets/
-│   ├── css/main.css
-│   ├── img/                 # Logo, hero backgrounds, and static images
+│   ├── css/
+│   ├── img/
 │   ├── js/
-│   │   ├── locations.js     # Indian states & cities selector
-│   │   └── main.js
-│   └── vendor/              # Bootstrap, Bootstrap Icons, etc.
-├── uploads/                 # Uploaded & sample device product images
-├── connects.php             # MySQL database connection helper
-├── database_setup.sql       # Schema and sample seed data
-├── index.php                # Homepage
-├── showDevices.php          # Browse & filter devices
-├── rentDevice.php           # Device rental booking form
-├── register.php             # Customer registration
-├── user_login.php           # Customer login
-├── userdashboard.php        # Customer dashboard
-├── user_profile.php         # Customer profile editor
-├── viewUserBooking.php      # Customer bookings list
-├── return_device.php        # Customer return device page
-├── vendor_register.php      # Vendor registration
-├── vendor_login.php         # Vendor login
-├── vendor_dashboard.php     # Vendor dashboard
-├── device.php               # Add new device listing
-├── show_perticular_vdevice.php # Vendor's device listings
-└── showBooking.php          # Vendor booking & return management
+│   └── vendor/
+│
+├── uploads/
+│
+├── index.php
+├── showDevices.php
+├── rentDevice.php
+├── register.php
+├── user_login.php
+├── userdashboard.php
+├── user_profile.php
+├── return_device.php
+├── device.php
+├── connects.php
+├── database_setup.sql
+├── README.md
+└── other PHP files
 ```
-=======
-# Device4Rent
->>>>>>> ee7bd84985a1007d591f3783cd88f8b955412169
+
+## ⚙️ Requirements
+
+- XAMPP Server
+- PHP 8.x
+- MySQL or MariaDB
+- Web browser
+
+## 💻 Installation and Setup
+
+1. Install and open XAMPP.
+2. Start **Apache** and **MySQL**.
+3. Clone or download this repository.
+4. Place the project folder inside:
+
+   ```text
+   C:\xampp\htdocs\
+   ```
+
+5. Open phpMyAdmin:
+
+   ```text
+   http://localhost/phpmyadmin
+   ```
+
+6. Create a database and import the `database_setup.sql` file.
+7. Update the database name, username, and password in `connects.php` according to your MySQL configuration.
+8. Open the project in your browser:
+
+   ```text
+   http://localhost/Device4Rent/index.php
+   ```
+
+   If your folder is named `device`, use:
+
+   ```text
+   http://localhost/device/index.php
+   ```
+
+## 📌 Dependencies
+
+- PHP and MySQL for backend functionality.
+- Bootstrap 5 for responsive UI components.
+- Bootstrap Icons for icons.
+- JavaScript for frontend interactions.
+- XAMPP for the local Apache and MySQL environment.
+
+## 🔒 Security
+
+- PHP session-based authentication.
+- Prepared SQL statements using MySQLi.
+- CSRF token protection.
+- Secure session handling.
+
+⭐ If you find this project useful, consider giving it a star!
