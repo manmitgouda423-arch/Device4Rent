@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Device4Rent – Electronics Rental System
 
 Device4Rent is a web-based electronics rental platform that allows users to explore electronic devices, check availability, and rent devices for a selected period. It also provides vendor functionality to manage device listings and rental operations.
@@ -115,3 +116,6 @@ Device4Rent/
 - Secure session handling.
 
 ⭐ If you find this project useful, consider giving it a star!
+=======
+# Device4Rent
+>>>>>>> 1d6dd9bd4a1372eaca0f6a78b6c7f46bb5a22daf
