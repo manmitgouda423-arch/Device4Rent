@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Device4Rent
 
 **Device4Rent** is a web-based electronic device and gadget rental platform built with **PHP**, **MySQL**, and **Bootstrap 5**. It connects equipment vendors with customers looking to rent DSLR/mirrorless cameras, gaming consoles & VR headsets, laptops, studio speakers, and 4K projectors at daily rates.
@@ -94,3 +95,6 @@ device/
 ├── show_perticular_vdevice.php # Vendor's device listings
 └── showBooking.php          # Vendor booking & return management
 ```
+=======
+# Device4Rent
+>>>>>>> ee7bd84985a1007d591f3783cd88f8b955412169
