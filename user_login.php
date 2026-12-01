@@ -1,0 +1,154 @@
+<?php
+session_start();
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Customer Login - Device4Rent</title>
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+</head>
+
+<body class="index-page">
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
+      <a href="index.php" class="logo d-flex align-items-center me-auto me-xl-0">
+        <img src="assets/img/device4rent-logo.png" alt="Device4Rent">
+      </a>
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.php">Home</a></li>
+          <li><a href="index.php#about">About</a></li>
+          <li><a href="showDevices.php">Browse Devices</a></li>
+          <li class="dropdown"><a href="#"><span>Register</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="register.php">Customer Registration</a></li>
+              <li><a href="vendor_register.php">Vendor Registration</a></li>
+            </ul>
+          </li>
+          <li class="dropdown"><a href="#" class="active"><span>Login</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="user_login.php" class="active">Customer Login</a></li>
+              <li><a href="vendor_login.php">Vendor Login</a></li>
+            </ul>
+          </li>
+          <li><a href="feedback_form.php">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container py-5">
+      <div class="form-card" style="max-width: 440px;">
+        <div class="text-center mb-4">
+          <div class="d-inline-flex p-3 rounded-circle bg-primary bg-opacity-10 text-primary mb-3">
+            <i class="bi bi-person-fill" style="font-size: 32px;"></i>
+          </div>
+          <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">Customer Login</h2>
+          <p class="text-muted" style="font-size: 14px;">Access your rented gadgets, order history, and account</p>
+        </div>
+
+        <!-- Role Toggle Pills -->
+        <div class="d-flex bg-light p-1 rounded-3 mb-4" style="border: 1px solid #e2e8f0;">
+          <a href="user_login.php" class="btn btn-sm btn-primary flex-fill" style="border-radius: 6px;">Customer</a>
+          <a href="vendor_login.php" class="btn btn-sm btn-light text-muted flex-fill" style="border-radius: 6px;">Vendor</a>
+        </div>
+
+        <form action="user_login_check.php" method="POST">
+          <input type="hidden" name="csrf_token" value="<?php echo $_SESSION['csrf_token']; ?>">
+
+          <div class="mb-3">
+            <label for="email" class="form-label">Email Address</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+              <input type="email" name="email" class="form-control" id="email" required placeholder="name@example.com">
+            </div>
+          </div>
+          
+          <div class="mb-4">
+            <label for="password" class="form-label">Password</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-lock"></i></span>
+              <input type="password" name="password" class="form-control" id="password" required placeholder="••••••••">
+            </div>
+          </div>
+
+          <div class="d-grid mb-3">
+            <button type="submit" class="btn btn-primary btn-lg">Sign In</button>
+          </div>
+
+          <div class="text-center mt-3" style="font-size: 14px;">
+            <span class="text-muted">Don't have an account?</span> 
+            <a href="register.php" class="fw-semibold">Register here</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer" class="footer position-relative light-background">
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-5 col-md-12 footer-about">
+          <a href="index.php" class="logo d-flex align-items-center">
+            <img src="assets/img/device4rent-logo.png" alt="Device4Rent">
+          </a>
+          <p>Online tech and gadget rental portal providing accessible and affordable equipment for creators, professionals, and tech enthusiasts.</p>
+          <div class="social-links d-flex mt-4">
+            <a href="#"><i class="bi bi-twitter-x"></i></a>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-6 footer-links">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.php">Home</a></li>
+            <li><a href="showDevices.php">Browse Devices</a></li>
+            <li><a href="register.php">Customer Registration</a></li>
+            <li><a href="vendor_register.php">Vendor Registration</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12 footer-contact text-center text-md-start">
+          <h4>Support & Help</h4>
+          <p>Karwar - 581301, Karnataka, India</p>
+          <p class="mt-3"><strong>Email:</strong> <span>support@device4rent.com</span></p>
+          <p><strong>Phone:</strong> <span>+91 9481112143</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <strong class="sitename">Device4Rent</strong>. All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
